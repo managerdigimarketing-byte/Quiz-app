@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="top-bar">
+    <div class="logo">QuizApp</div>
+    <div class="nav-menu">
+      <button class="nav-btn">Home</button>
+      <button class="nav-btn">Instructions</button>
+      <button class="nav-btn">About</button>
+      <button class="nav-btn">Contact</button>
+    </div>
+  </nav>
+
+  <!-- Home Screen with Category Cards -->
+  <div id="homeScreen" class="screen screen--active">
+    <div class="screen-body">
+      <h2>Select a Category</h2>
+      <div class="category-wrap">
+        <div class="category-card" data-category="Fruits">
+          <span style="font-size:2rem;">🍎</span>
+          <h3>Fruits</h3>
+        </div>
+        <div class="category-card" data-category="Healthy Eating">
+          <span style="font-size:2rem;">🥗</span>
+          <h3>Healthy Eating</h3>
+        </div>
+        <div class="category-card" data-category="Geography">
+          <span style="font-size:2rem;">🌍</span>
+          <h3>Geography</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quizScreen" class="screen" style="display:none;">
+    <div class="screen-body">
+      <div class="card quiz-card">
+        <!-- Progress Bar -->
+        <div class="progress">
+          <div id="progressBar"></div>
+        </div>
+
+        <!-- Question Text -->
+        <h2 id="questionText">Question will appear here</h2>
+
+        <!-- Answers -->
+        <div id="answersList" class="answers-list"></div>
+
+        <!-- Feedback -->
+        <div id="feedback" class="feedback"></div>
+
+        <!-- Actions -->
+        <div class="quiz-actions">
+          <button class="secondary-btn" onclick="nextQuestion()">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Screen -->
+  <div id="resultsScreen" class="screen" style="display:none;">
+    <div class="screen-body">
+      <div class="card results-card">
+        <h2>🎉 Congratulations! 🎉</h2>
+        <p id="resultsText">You scored X/Y</p>
+        <div class="results-actions">
+          <button class="play-btn" onclick="returnHome()">Play Again</button>
+          <button class="secondary-btn">Quit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Script -->
+  <script>
+    let score = 0;
+    let currentQuestionIndex = 0;
+    const totalQuestions = 10; // adjust to your quiz length
+
+    // Attach event listeners to category cards
+    document.querySelectorAll(".category-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const chosenCategory = card.dataset.category;
+        startQuiz(chosenCategory);
+      });
+    });
+
+    function updateProgress(current, total) {
+      const progressPercent = (current / total) * 100;
+      document.getElementById("progressBar").style.width = progressPercent + "%";
+    }
+
+    function showResults() {
+      document.getElementById("quizScreen").style.display = "none";
+      document.getElementById("resultsScreen").style.display = "block";
+      document.getElementById("resultsText").innerText =
+        `🎉 Congratulations! You scored ${score}/${totalQuestions} 🎉`;
+
+      // Confetti burst
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function startQuiz(category) {
+      score = 0;
+      currentQuestionIndex = 0;
+      document.getElementById("homeScreen").style.display = "none";
+      document.getElementById("quizScreen").style.display = "block";
+      document.getElementById("resultsScreen").style.display = "none";
+      updateProgress(0, totalQuestions);
+
+      // Load questions based on chosen category
+      console.log("Starting quiz with category:", category);
+      // loadQuestions(category); // implement your category-specific logic
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < totalQuestions) {
+        updateProgress(currentQuestionIndex, totalQuestions);
+        // load next question here...
+      } else {
+        showResults();
+      }
+    }
+
+    function returnHome() {
+      document.getElementById("resultsScreen").style.display = "none";
+      document.getElementById("homeScreen").style.display = "block";
+    }
+  </script>
+</body>
+</html>

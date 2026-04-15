@@ -1,0 +1,88 @@
+// Declare once at the very top
+let currentQuestionIndex = 0;
+let score = 0;
+
+// Example questions array (replace with your own)
+const questions = [
+  {
+    text: "What is the capital of France?",
+    answers: ["Berlin", "Madrid", "Paris", "Rome"],
+    correct: 2
+  },
+  {
+    text: "Which fruit is red?",
+    answers: ["Banana", "Apple", "Grapes", "Orange"],
+    correct: 1
+  }
+];
+
+const totalQuestions = questions.length;
+
+// Function to show a question
+function showQuestion(index) {
+  const question = questions[index];
+  document.getElementById("questionText").innerText = question.text;
+
+  const answersList = document.getElementById("answersList");
+  answersList.innerHTML = "";
+  question.answers.forEach((answer, i) => {
+    const btn = document.createElement("button");
+    btn.classList.add("answer-option");
+    btn.innerText = answer;
+    btn.onclick = () => checkAnswer(i, question.correct);
+    answersList.appendChild(btn);
+  });
+
+  updateProgress(index + 1, totalQuestions);
+}
+
+// Function to check answer
+function checkAnswer(selectedIndex, correctIndex) {
+  if (selectedIndex === correctIndex) {
+    document.getElementById("feedback").innerText = "Correct!";
+    document.getElementById("feedback").className = "feedback feedback--correct";
+    score++;
+  } else {
+    document.getElementById("feedback").innerText = "Wrong!";
+    document.getElementById("feedback").className = "feedback feedback--wrong";
+  }
+}
+
+// Function to move to next question
+function nextQuestion() {
+  currentQuestionIndex++;
+  if (currentQuestionIndex < totalQuestions) {
+    showQuestion(currentQuestionIndex);
+  } else {
+    showResults();
+  }
+}
+
+// Progress bar update
+function updateProgress(current, total) {
+  const progressPercent = (current / total) * 100;
+  document.getElementById("progressBar").style.width = progressPercent + "%";
+}
+
+// Show results
+function showResults() {
+  document.getElementById("quizScreen").style.display = "none";
+  document.getElementById("resultsScreen").style.display = "block";
+  document.getElementById("resultsText").innerText =
+    `🎉 Congratulations! You scored ${score}/${totalQuestions} 🎉`;
+
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+}
+
+// Start quiz
+function startQuiz() {
+  currentQuestionIndex = 0; // reset, not redeclare
+  score = 0;
+  document.getElementById("quizScreen").style.display = "block";
+  document.getElementById("resultsScreen").style.display = "none";
+  showQuestion(currentQuestionIndex);
+}

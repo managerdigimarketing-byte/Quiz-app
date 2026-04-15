@@ -1,0 +1,152 @@
+:root {
+  --bg1: #f9fafb;
+  --bg2: #eef2f7;
+  --card: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --text: #2c3e50;
+  --muted: #6b7280;
+  --button: #4CAF50;
+  --button-border: rgba(76, 175, 80, 0.45);
+  --button-hover: #45a049;
+  --correct: #39d98a;
+  --wrong: #ff6b6b;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(90deg, var(--bg1) 0%, var(--bg2) 100%);
+  color: var(--text);
+}
+
+/* Navigation Bar */
+.top-bar {
+  height: 72px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2c3e50;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ecf0f1;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #ecf0f1;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: var(--button);
+}
+
+/* Category Cards */
+.category-wrap {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.category-card {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  width: 150px;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.category-card:hover {
+  transform: scale(1.05);
+  border-color: var(--button);
+}
+
+/* Progress Bar */
+.progress {
+  width: 100%;
+  height: 16px;
+  background: #ddd;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: var(--button);
+  transition: width 0.25s ease;
+}
+
+/* Buttons */
+.play-btn,
+.secondary-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.play-btn {
+  background: var(--button);
+  color: #fff;
+}
+
+.play-btn:hover {
+  background: var(--button-hover);
+}
+
+.secondary-btn {
+  background: #e5e7eb;
+  color: var(--text);
+}
+
+.secondary-btn:hover {
+  background: #d1d5db;
+}
+
+.results-card h2 {
+  color: var(--button);
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.results-card {
+  background: #eafaf1;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  animation: popIn 0.4s ease; /* ✅ corrected name */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Corrected keyframes */
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Optional confetti animation */
+@keyframes confetti {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+  100% { transform: translateY(0) rotate(360deg); opacity: 1; }
+}
